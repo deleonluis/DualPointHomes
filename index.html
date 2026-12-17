@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DPH — DualPoint Homes</title>
-  <meta name="description" content="DualPoint Homes (DPH). Principal-led real estate, asymmetric contracts, and private capital." />
+  <meta name="description" content="DualPoint Homes (DPH). Principal-led, AI-assisted real estate, financial economics, and private capital." />
   <meta property="og:title" content="DualPoint Homes" />
-  <meta property="og:description" content="Principal-led real estate, asymmetric contracts, and private capital." />
+  <meta property="og:description" content="Principal-led, AI-assisted real estate, financial economics, and private capital." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="og-image.png" />
   <meta property="og:image:type" content="image/png" />
@@ -71,6 +71,15 @@
         radial-gradient(ellipse 48% 42% at 14% 76%, rgba(201, 168, 106, 0.09), transparent 70%);
     }
 
+    #recursion-cursor {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+    }
+
     header, main, footer {
       position: relative;
       z-index: 1;
@@ -132,18 +141,6 @@
       color: var(--gold-light);
     }
 
-    .nav-cta {
-      border: 1px solid var(--border-strong);
-      padding: 0.48rem 1.05rem;
-      color: var(--gold-light) !important;
-      transition: background 0.25s ease, color 0.25s ease;
-    }
-
-    .nav-cta:hover {
-      background: var(--gold);
-      color: var(--bg) !important;
-    }
-
     .hero {
       min-height: 86vh;
       display: flex;
@@ -155,20 +152,35 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .hero-crest {
-      width: 124px;
-      height: 140px;
-      margin-bottom: 1.5rem;
-      filter: drop-shadow(0 12px 30px rgba(201, 168, 106, 0.2));
+    .logo-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 1.4rem;
       animation: fadeUp 0.9s ease both;
+    }
+
+    #fractal-logo {
+      width: 190px;
+      height: 118px;
+      display: block;
+      margin-bottom: -0.35rem;
+      filter: drop-shadow(0 0 18px rgba(201, 168, 106, 0.22));
+    }
+
+    .dph-diagonal {
+      width: 240px;
+      height: 92px;
+      display: block;
+      filter: drop-shadow(0 12px 30px rgba(201, 168, 106, 0.22));
     }
 
     .hero p {
       font-size: 1.02rem;
       color: var(--muted);
-      max-width: 580px;
-      margin-bottom: 2.5rem;
-      animation: fadeUp 1.2s ease both;
+      max-width: 600px;
+      margin-bottom: 2.3rem;
+      animation: fadeUp 1.15s ease both;
     }
 
     .hero-actions {
@@ -176,41 +188,27 @@
       gap: 1.1rem;
       flex-wrap: wrap;
       justify-content: center;
-      animation: fadeUp 1.3s ease both;
+      animation: fadeUp 1.25s ease both;
     }
 
-    .btn-primary, .btn-outline {
+    .btn-outline {
       display: inline-block;
-      padding: 0.85rem 2.1rem;
+      padding: 0.85rem 2.2rem;
       font-size: 0.76rem;
       font-weight: 500;
       letter-spacing: 0.18em;
       text-transform: uppercase;
       text-decoration: none;
+      background: transparent;
+      color: var(--gold-light);
+      border: 1px solid var(--border-strong);
       transition: all 0.28s ease;
     }
 
-    .btn-primary {
-      background: var(--gold);
-      color: #161d26;
-      border: 1px solid var(--gold);
-    }
-
-    .btn-primary:hover {
-      background: var(--gold-light);
-      border-color: var(--gold-light);
-      transform: translateY(-1px);
-    }
-
-    .btn-outline {
-      background: transparent;
-      color: var(--ivory);
-      border: 1px solid var(--border-strong);
-    }
-
     .btn-outline:hover {
-      border-color: var(--gold-light);
-      color: var(--gold-light);
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #161d26;
       transform: translateY(-1px);
     }
 
@@ -293,7 +291,15 @@
     .thesis-body p {
       color: var(--muted);
       font-size: 0.96rem;
-      margin-bottom: 1.2rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .thesis-note {
+      font-size: 0.82rem;
+      color: rgba(184, 194, 208, 0.82);
+      border-left: 2px solid var(--border-strong);
+      padding-left: 1rem;
+      margin-top: 0.5rem;
     }
 
     .divider {
@@ -446,48 +452,6 @@
       max-width: 900px;
     }
 
-    .contact-panel {
-      background: linear-gradient(160deg, rgba(42, 52, 66, 0.96), rgba(30, 38, 49, 0.96));
-      border: 1px solid var(--border-strong);
-      padding: 4rem 3rem;
-      text-align: center;
-      max-width: 820px;
-      margin: 0 auto;
-    }
-
-    .contact-panel p {
-      color: var(--muted);
-      font-size: 0.97rem;
-      max-width: 580px;
-      margin: 1rem auto 2rem;
-    }
-
-    .contact-email {
-      display: inline-block;
-      font-family: var(--font-serif);
-      font-size: clamp(1.4rem, 3vw, 2rem);
-      color: var(--gold-light);
-      text-decoration: none;
-      letter-spacing: 0.04em;
-      border-bottom: 1px solid var(--border-strong);
-      padding-bottom: 0.25rem;
-      transition: color 0.25s ease, border-color 0.25s ease;
-    }
-
-    .contact-email:hover {
-      color: var(--ivory);
-      border-color: var(--gold-light);
-    }
-
-    .contact-note {
-      display: block;
-      margin-top: 1.5rem;
-      font-size: 0.74rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: rgba(184, 194, 208, 0.82);
-    }
-
     footer {
       border-top: 1px solid var(--border);
       padding: 2.6rem 5%;
@@ -515,6 +479,13 @@
       font-weight: 600;
     }
 
+    .footer-status {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(184, 194, 208, 0.72);
+    }
+
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(18px); }
       to { opacity: 1; transform: translateY(0); }
@@ -538,16 +509,16 @@
       .metric { border-right: none; border-bottom: 1px solid var(--border); padding: 2rem; }
       .metric:last-child { border-bottom: none; }
       .thesis-grid, .cards, .gallery { grid-template-columns: 1fr; }
-      .contact-panel { padding: 2.8rem 1.5rem; }
     }
 
     @media (max-width: 560px) {
-      nav a:not(.nav-cta) { display: none; }
+      nav a:not(:first-child) { display: none; }
     }
   </style>
 </head>
 <body>
   <div class="ambient" aria-hidden="true"></div>
+  <canvas id="recursion-cursor" aria-hidden="true"></canvas>
 
   <header>
     <a href="#top" class="brand">
@@ -557,24 +528,24 @@
       <a href="#thesis">Thesis</a>
       <a href="#portfolio">Holdings</a>
       <a href="#strategy">Strategy</a>
-      <a href="#inquire" class="nav-cta">Inquire</a>
     </nav>
   </header>
 
   <main id="top">
     <section class="hero">
-      <svg class="hero-crest" viewBox="0 0 96 124" fill="none" aria-label="DPH Monogram">
-        <path d="M33 20L44 9L55 20M41 20L52 9L63 20" stroke="#c9a86a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-        <text x="48" y="54" text-anchor="middle" font-family="Didot, Bodoni 72, Georgia, serif" font-size="34" font-weight="400" fill="#c9a86a">D</text>
-        <text x="48" y="76" text-anchor="middle" font-family="Didot, Bodoni 72, Georgia, serif" font-size="32" font-weight="400" fill="#e2c992">P</text>
-        <text x="48" y="99" text-anchor="middle" font-family="Didot, Bodoni 72, Georgia, serif" font-size="30" font-weight="400" fill="#c9a86a">H</text>
-      </svg>
+      <div class="logo-stage">
+        <canvas id="fractal-logo" width="380" height="236" aria-hidden="true"></canvas>
+        <svg class="dph-diagonal" viewBox="0 0 240 92" fill="none" aria-label="DPH Monogram">
+          <text x="64" y="42" text-anchor="middle" font-family="Didot, Bodoni 72, Georgia, serif" font-size="48" font-weight="400" fill="#c9a86a">D</text>
+          <text x="120" y="54" text-anchor="middle" font-family="Didot, Bodoni 72, Georgia, serif" font-size="48" font-weight="400" fill="#e2c992">P</text>
+          <text x="176" y="66" text-anchor="middle" font-family="Didot, Bodoni 72, Georgia, serif" font-size="48" font-weight="400" fill="#c9a86a">H</text>
+        </svg>
+      </div>
 
       <p>
-        Real estate, asymmetric contracts, and private capital.
+        Real estate, asymmetric contracts, and AI-assisted private capital.
       </p>
       <div class="hero-actions">
-        <a href="#inquire" class="btn-primary">Inquire</a>
         <a href="#thesis" class="btn-outline">Overview</a>
       </div>
     </section>
@@ -601,11 +572,14 @@
       </div>
       <div class="thesis-grid">
         <p class="thesis-lead">
-          A principal-led firm deploying personal capital into asymmetric contracts and high-conviction financial opportunities.
+          A principal-led firm deploying personal capital into asymmetric contracts and high-conviction opportunities—guided by financial economics and AI-assisted analysis.
         </p>
         <div class="thesis-body">
           <p>
-            Established in 2026 under a single decision-maker willing to shoulder concentrated risk in pursuit of outsized returns. Built on speed, conviction, and direct accountability.
+            Established in 2026 under a single decision-maker willing to shoulder concentrated risk in pursuit of outsized returns. Every decision is rigorously AI-assisted, because augmented judgment is the foundation of the future.
+          </p>
+          <p class="thesis-note">
+            Grounded in financial economics and aligned with CFA Institute ethical and professional standards. Not accepting outside inquiries or soliciting capital.
           </p>
         </div>
       </div>
@@ -731,30 +705,18 @@
         </article>
       </div>
     </section>
-
-    <section id="inquire" class="container reveal">
-      <div class="contact-panel">
-        <span class="section-tag">04 / By Introduction</span>
-        <h2 class="section-title">Vetted Investor Inquiries</h2>
-        <p>
-          While DualPoint Homes primarily deploys internal capital, we occasionally engage a limited circle of aligned, vetted investors. All outreach is reviewed confidentially before acceptance.
-        </p>
-        <a href="mailto:info@dualpointhomes.com?subject=Private%20Inquiry%20%E2%80%94%20DualPoint%20Homes" class="contact-email">
-          info@dualpointhomes.com
-        </a>
-        <span class="contact-note">Not an offer or solicitation of securities · Confidential inquiries only</span>
-      </div>
-    </section>
   </main>
 
   <footer>
     <div class="footer-brand">
       <strong>DPH</strong>
+      <span class="footer-status">Private Principal Vehicle · Closed to Inquiries</span>
     </div>
     <div>&copy; 2026 DualPoint Homes. All rights reserved.</div>
   </footer>
 
   <script>
+    // Scroll reveal
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -763,8 +725,122 @@
         }
       });
     }, { threshold: 0.14 });
-
     document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+    // Continuous Recursive Branching Tree Logo Animation
+    (function () {
+      const canvas = document.getElementById("fractal-logo");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width;
+      const H = canvas.height;
+      let t = 0;
+
+      function drawBranch(x, y, len, angle, depth, maxDepth, sway) {
+        if (depth <= 0 || len < 2) return;
+        const x2 = x + Math.cos(angle) * len;
+        const y2 = y + Math.sin(angle) * len;
+        const ratio = depth / maxDepth;
+
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(x2, y2);
+        ctx.lineWidth = Math.max(0.7, ratio * 2.3);
+        ctx.strokeStyle = depth === 1
+          ? `rgba(226, 201, 146, ${0.42 + 0.25 * Math.sin(t * 2 + x * 0.04)})`
+          : `rgba(201, 168, 106, ${0.28 + ratio * 0.62})`;
+        ctx.stroke();
+
+        const spread = 0.42 + 0.16 * Math.sin(t * 1.15);
+        const childLen = len * 0.72;
+        drawBranch(x2, y2, childLen, angle - spread + sway, depth - 1, maxDepth, sway * 0.85);
+        drawBranch(x2, y2, childLen, angle + spread + sway, depth - 1, maxDepth, sway * 0.85);
+      }
+
+      function animateLogo() {
+        t += 0.022;
+        ctx.clearRect(0, 0, W, H);
+        const sway = Math.sin(t * 0.9) * 0.06;
+        // Subtle glowing node at trunk base
+        const pulse = 3 + Math.sin(t * 2.2) * 1.2;
+        ctx.beginPath();
+        ctx.arc(W / 2, H - 16, pulse, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(226, 201, 146, 0.75)";
+        ctx.fill();
+
+        drawBranch(W / 2, H - 16, 46, -Math.PI / 2, 6, 6, sway);
+        requestAnimationFrame(animateLogo);
+      }
+      animateLogo();
+    })();
+
+    // Recursive Branching Vector Cursor Trail
+    (function () {
+      const canvas = document.getElementById("recursion-cursor");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      let W = canvas.width = window.innerWidth;
+      let H = canvas.height = window.innerHeight;
+      const branches = [];
+      let lastX = null;
+      let lastY = null;
+
+      window.addEventListener("resize", () => {
+        W = canvas.width = window.innerWidth;
+        H = canvas.height = window.innerHeight;
+      });
+
+      function spawnRecursive(x, y, len, angle, depth, life) {
+        if (depth <= 0 || len < 4) return;
+        const x2 = x + Math.cos(angle) * len;
+        const y2 = y + Math.sin(angle) * len;
+        branches.push({ x1: x, y1: y, x2, y2, life, maxLife: life, width: depth * 0.55 });
+        const spread = 0.48 + (Math.random() - 0.5) * 0.18;
+        spawnRecursive(x2, y2, len * 0.66, angle - spread, depth - 1, life * 0.85);
+        spawnRecursive(x2, y2, len * 0.66, angle + spread, depth - 1, life * 0.85);
+      }
+
+      window.addEventListener("mousemove", (e) => {
+        const x = e.clientX;
+        const y = e.clientY;
+        if (lastX !== null) {
+          const dx = x - lastX;
+          const dy = y - lastY;
+          const dist = Math.hypot(dx, dy);
+          if (dist > 22) {
+            const angle = Math.atan2(dy, dx);
+            spawnRecursive(x, y, Math.min(26, Math.max(14, dist * 0.45)), angle, 3, 42);
+            if (branches.length > 420) branches.splice(0, branches.length - 420);
+            lastX = x;
+            lastY = y;
+          }
+        } else {
+          lastX = x;
+          lastY = y;
+        }
+      });
+
+      function renderTrail() {
+        ctx.clearRect(0, 0, W, H);
+        for (let i = branches.length - 1; i >= 0; i--) {
+          const b = branches[i];
+          b.life -= 1;
+          if (b.life <= 0) {
+            branches.splice(i, 1);
+            continue;
+          }
+          const alpha = (b.life / b.maxLife) * 0.48;
+          ctx.beginPath();
+          ctx.moveTo(b.x1, b.y1);
+          ctx.lineTo(b.x2, b.y2);
+          ctx.lineWidth = b.width;
+          ctx.strokeStyle = `rgba(226, 201, 146, ${alpha.toFixed(3)})`;
+          ctx.stroke();
+        }
+        requestAnimationFrame(renderTrail);
+      }
+      renderTrail();
+    })();
   </script>
 </body>
 </html>
